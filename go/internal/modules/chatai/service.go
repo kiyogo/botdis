@@ -83,7 +83,7 @@ func (s *Service) HandleMessage(sess *discordgo.Session, m *discordgo.MessageCre
 		}
 	}
 
-	if !settings.AIEnabled && !isMentioned {
+	if !settings.AIEnabled && !isMentioned && !isKiyomcSupportQuestion(sess, m) {
 		return
 	}
 
@@ -236,7 +236,7 @@ func (s *Service) generateAndReply(sess *discordgo.Session, m *discordgo.Message
 		if err == nil && len(msgs) > 0 {
 			for i := len(msgs) - 1; i >= 0; i-- {
 				oldMsg := msgs[i]
-				if oldMsg == nil {
+				if oldMsg == nil || oldMsg.Author == nil || oldMsg.Author.ID != m.Author.ID {
 					continue
 				}
 				c := strings.TrimSpace(oldMsg.Content)
@@ -270,6 +270,10 @@ func (s *Service) generateAndReply(sess *discordgo.Session, m *discordgo.Message
 	}
 
 	var sb strings.Builder
+	if linked := s.privateKiyomcContext(m); linked != "" {
+		sb.WriteString(linked)
+		sb.WriteString("\n\n")
+	}
 	if s.systemPrompt != "" {
 		sb.WriteString(s.systemPrompt)
 		sb.WriteString("\n\n")
@@ -324,7 +328,7 @@ func (s *Service) generateAndReply(sess *discordgo.Session, m *discordgo.Message
 		chunk := replyText[:chunkSize]
 		replyText = replyText[chunkSize:]
 
-		_, _ = sess.ChannelMessageSendReply(m.ChannelID, chunk, m.Reference())
+		sendKiyomcReply(sess, m, chunk)
 	}
 }
 
