@@ -31,9 +31,9 @@ import (
 
 func main() {
 	// Khóa đơn tiến trình (Single-Instance Lock): Chống chạy đè 2 bot dẫn tới trả lời lặp 2 lần
-	lockListener, err := net.Listen("tcp", "127.0.0.1:28472")
+	lockListener, err := net.Listen("tcp", "127.0.0.1:17691")
 	if err != nil {
-		log.Fatalf("CẢNH BÁO: Đã có một tiến trình botdis.exe khác đang hoạt động! Đang dừng để tránh trả lời lặp 2 lần tin nhắn.")
+		log.Fatalf("Không thể giữ cổng khóa nội bộ của bot: %v", err)
 	}
 	defer lockListener.Close()
 
