@@ -223,3 +223,8 @@ Mọi đóng góp nhằm cải thiện và phát triển thêm tính năng cho b
 
 ## 📄 Giấy Phép (License)
 Dự án được phân phối dưới giấy phép **MIT License**. Xem thêm chi tiết tại tệp [LICENSE](LICENSE).
+## Hỗ trợ tự động KiyoMC
+
+Cấu hình biến môi trường `KIYOMC_SUPPORT_API_KEY` cho tiến trình bot sau khi API hỗ trợ đã hoạt động trên localhost cổng 3010. Bot chỉ tra máy chủ riêng theo ID Discord đã liên kết của người mở ticket.
+
+Bot rà ticket web mỗi phút. Hai luồng có hướng dẫn xác định sẵn là tải map có sẵn và chỉnh giới hạn người chơi trên server Bedrock. Các ticket cần kiểm tra, khôi phục hoặc xử lý phí vẫn ở trạng thái mở để nhân viên trả lời.

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"log"
 	"net"
@@ -67,6 +68,7 @@ func main() {
 
 	dashboardService := dashboard.NewService(store, stickyService, profileService, websiteService)
 	chataiService := chatai.NewService(cfg.AIAPIKey, cfg.LocalAIURL, store)
+	chatai.StartWebSupport(context.Background())
 	ticketService := ticket.NewService(store, chataiService)
 	feedService := feed.NewService(store)
 	defer feedService.Stop()
