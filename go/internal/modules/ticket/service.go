@@ -69,17 +69,15 @@ const (
 
 type Service struct {
 	store          *storage.MySQLStore
-	aiService      *chatai.Service
 	lock           sync.RWMutex
 	userCooldowns  map[string]time.Time
 	activeTickets  map[string]string // userID -> channelID
 	closingTickets map[string]bool   // channelID -> true
 }
 
-func NewService(store *storage.MySQLStore, aiService *chatai.Service) *Service {
+func NewService(store *storage.MySQLStore) *Service {
 	return &Service{
 		store:          store,
-		aiService:      aiService,
 		userCooldowns:  make(map[string]time.Time),
 		activeTickets:  make(map[string]string),
 		closingTickets: make(map[string]bool),
@@ -223,7 +221,7 @@ func (s *Service) handleSubmitTicketProblem(sess *discordgo.Session, i *discordg
 		Data: &discordgo.InteractionResponseData{Flags: discordgo.MessageFlagsEphemeral},
 	})
 
-	aiTitle, channelSlug := s.aiService.GenerateTicketMeta(problemText)
+	title, channelSlug := chatai.GenerateSmartTicketMeta(problemText)
 
 	tCfg := s.store.GetTicketConfig(guildID)
 
@@ -293,7 +291,7 @@ func (s *Service) handleSubmitTicketProblem(sess *discordgo.Session, i *discordg
 	}
 
 	welcomeEmbed := &discordgo.MessageEmbed{
-		Title:       aiTitle,
+		Title:       title,
 		Description: fmt.Sprintf("Người tạo <@%s>\n%s", user.ID, problemText),
 		Color:       0x2ecc71,
 	}

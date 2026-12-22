@@ -29,11 +29,8 @@
 - Tự động phân quyền kênh riêng tư: chỉ người tạo và đội ngũ quản trị viên mới xem được.
 - Đóng ticket trực tiếp qua nút bấm, tự động lưu lịch sử trao đổi vào **MySQL**.
 
-### 3. 🤖 Chat AI (Google Gemini)
-- Tích hợp mô hình ngôn ngữ lớn **Google Gemini**.
-- Tùy chỉnh tính cách và phong cách phản hồi thông qua tệp dữ liệu ngữ cảnh `train.txt`.
-- Tự động trả lời khi được ping hoặc trong các kênh được bật tính năng Chat AI.
-- Kênh `#main-chat` của KiyoMC luôn bỏ qua Chat AI ở bản Go, kể cả khi thành viên nhắc tên bot.
+### 3. Trả lời trên Discord
+- Bản Go hiện tắt phản hồi AI trong các kênh Discord và ticket. Thành viên vẫn có thể mở ticket để đội hỗ trợ trả lời.
 
 ### 4. 🛡️ Quản Trị & Anti-Spam
 - Hệ thống **Anti-Spam** theo dõi tần suất gửi tin nhắn trong thời gian thực, tự động cảnh báo hoặc timeout người dùng vi phạm.
@@ -50,7 +47,7 @@
 - Cấu hình linh hoạt qua lệnh `/autorole set` và kiểm tra qua `/autorole show`.
 
 ### 7. 📊 Dashboard Cấu Hình Kênh Trực Quan
-- Lệnh `/setting` mở giao diện tương tác (Buttons/Select) cho phép Admin bật/tắt từng tính năng độc lập cho từng kênh (TikTok, Chat AI, Leveling,...).
+- Lệnh `/setting` mở giao diện tương tác (Buttons/Select) cho phép Admin bật/tắt từng tính năng độc lập cho từng kênh (TikTok, Leveling,...).
 
 ### 8. 🎮 Nối Từ Tiếng Việt (Word Chain) với `dictionary.db` & Menu Tương Tác
 - Sử dụng cơ sở dữ liệu từ điển chuẩn `dictionary.db` với hơn **377.000 từ tiếng Việt** và định nghĩa phong phú.

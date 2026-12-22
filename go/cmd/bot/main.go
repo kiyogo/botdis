@@ -67,9 +67,8 @@ func main() {
 	defer websiteService.Stop()
 
 	dashboardService := dashboard.NewService(store, stickyService, profileService, websiteService)
-	chataiService := chatai.NewService(cfg.AIAPIKey, cfg.LocalAIURL, store)
 	chatai.StartWebSupport(context.Background())
-	ticketService := ticket.NewService(store, chataiService)
+	ticketService := ticket.NewService(store)
 	feedService := feed.NewService(store)
 	defer feedService.Stop()
 
@@ -287,8 +286,6 @@ func main() {
 		levelingService.HandleMessage(s, m)
 
 		tiktokService.HandleMessage(s, m)
-
-		chataiService.HandleMessage(s, m)
 
 		wordchainService.HandleMessage(s, m)
 	})

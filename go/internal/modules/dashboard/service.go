@@ -198,8 +198,6 @@ func (s *Service) handleToggle(sess *discordgo.Session, i *discordgo.Interaction
 				cs.LevelEnabled = !cs.LevelEnabled
 			case "tiktok_enabled":
 				cs.TikTokEnabled = !cs.TikTokEnabled
-			case "ai_enabled":
-				cs.AIEnabled = !cs.AIEnabled
 			}
 		})
 	}
@@ -615,7 +613,6 @@ func (s *Service) buildDashboardEmbed(guildID, channelID string) *discordgo.Mess
 				Name: "Tính năng",
 				Value: "**Cấp độ**\n" +
 					"**Tiktok**\n" +
-					"**Trò chuyện**\n" +
 					"**Hỗ trợ**\n" +
 					"**Tự cấp vai trò**\n" +
 					"**Video**\n" +
@@ -658,7 +655,6 @@ func (s *Service) buildDashboardComponents(guildID, channelID string) []discordg
 			Components: []discordgo.MessageComponent{
 				discordgo.Button{Label: "Cấp độ", CustomID: "toggle_level_enabled", Style: btnStyle(settings.LevelEnabled)},
 				discordgo.Button{Label: "Tiktok", CustomID: "toggle_tiktok_enabled", Style: btnStyle(settings.TikTokEnabled)},
-				discordgo.Button{Label: "Trò chuyện", CustomID: "toggle_ai_enabled", Style: btnStyle(settings.AIEnabled)},
 			},
 		},
 		discordgo.ActionsRow{
@@ -1601,5 +1597,3 @@ func (s *Service) SyncCommands(sess *discordgo.Session, guildID string) (int, er
 	}
 	return len(s.commands), nil
 }
-
-
