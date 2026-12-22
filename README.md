@@ -33,6 +33,7 @@
 - Tích hợp mô hình ngôn ngữ lớn **Google Gemini**.
 - Tùy chỉnh tính cách và phong cách phản hồi thông qua tệp dữ liệu ngữ cảnh `train.txt`.
 - Tự động trả lời khi được ping hoặc trong các kênh được bật tính năng Chat AI.
+- Kênh `#main-chat` của KiyoMC luôn bỏ qua Chat AI ở bản Go, kể cả khi thành viên nhắc tên bot.
 
 ### 4. 🛡️ Quản Trị & Anti-Spam
 - Hệ thống **Anti-Spam** theo dõi tần suất gửi tin nhắn trong thời gian thực, tự động cảnh báo hoặc timeout người dùng vi phạm.

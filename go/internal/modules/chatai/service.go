@@ -18,6 +18,8 @@ import (
 	"github.com/bwmarrin/discordgo"
 )
 
+const kiyomcMainChatChannelID = "1524784143538327683"
+
 var httpClient = &http.Client{Timeout: 30 * time.Second}
 
 type Service struct {
@@ -68,7 +70,7 @@ func NewService(apiKey, localAIURL string, store *storage.MySQLStore) *Service {
 }
 
 func (s *Service) HandleMessage(sess *discordgo.Session, m *discordgo.MessageCreate) {
-	if m.Author == nil || m.Author.Bot || m.GuildID == "" {
+	if m.ChannelID == kiyomcMainChatChannelID || m.Author == nil || m.Author.Bot || m.GuildID == "" {
 		return
 	}
 
